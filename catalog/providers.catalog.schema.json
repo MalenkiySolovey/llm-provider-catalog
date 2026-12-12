@@ -364,6 +364,20 @@
         },
         "models": {
           "$ref": "#/$defs/JsonFieldMapping"
+        },
+        "modelMetadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "contextWindowPointer": { "type": "string", "maxLength": 512, "pattern": "^/" },
+            "reasoningEffortsPointer": { "type": "string", "maxLength": 512, "pattern": "^/" },
+            "defaultReasoningEffortPointer": { "type": "string", "maxLength": 512, "pattern": "^/" },
+            "completeWhenEmpty": { "type": "boolean" }
+          },
+          "dependentRequired": {
+            "defaultReasoningEffortPointer": ["reasoningEffortsPointer"]
+          }
         }
       }
     },

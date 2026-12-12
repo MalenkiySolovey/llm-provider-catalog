@@ -84,6 +84,19 @@ class ProviderCatalogTests(unittest.TestCase):
         with self.assertRaises(CatalogError):
             verify_signature(bytes(tampered), self.signature, self.public_key)
 
+    def test_model_discovery_accepts_model_metadata_pointers(self) -> None:
+        candidate = copy.deepcopy(self.catalog)
+        recipes = candidate["providers"][0]["capabilities"]
+        recipes["models"]["response"] = {"modelMetadata": {
+            "contextWindowPointer": "/limits/context",
+            "reasoningEffortsPointer": "/efforts",
+            "defaultReasoningEffortPointer": "/default",
+        }}
+        validate_catalog(candidate, self.schema)
+        recipes["models"]["response"]["modelMetadata"]["reasoningEffortsPointer"] = "/invalid~2"
+        with self.assertRaisesRegex(CatalogError, "Invalid RFC 6901 escape"):
+            validate_catalog(candidate, self.schema)
+
     def test_mismatched_signature_fixture_is_rejected(self) -> None:
         fixture = ROOT / "tests" / "fixtures" / "signature-mismatch.json"
         with self.assertRaises(CatalogError):
