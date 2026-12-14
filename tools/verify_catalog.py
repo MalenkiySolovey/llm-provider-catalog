@@ -171,7 +171,7 @@ def _check_recipe(recipe: dict, provider_id: str, capability: str, trusted_hosts
             if capability != "models":
                 raise CatalogError(f"{label} cannot declare modelMetadata outside model discovery")
             metadata = mapping["modelMetadata"]
-            for property_name in ("contextWindowPointer", "reasoningEffortsPointer", "defaultReasoningEffortPointer"):
+            for property_name in ("contextWindowPointer", "reasoningEffortsPointer", "defaultReasoningEffortPointer", "inputModalitiesPointer"):
                 if property_name in metadata:
                     _validate_pointer(metadata[property_name], f"{label}.modelMetadata.{property_name}")
         for field_name, field_mapping in mapping.items():

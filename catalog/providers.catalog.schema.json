@@ -372,6 +372,7 @@
           "properties": {
             "contextWindowPointer": { "type": "string", "maxLength": 512, "pattern": "^/" },
             "reasoningEffortsPointer": { "type": "string", "maxLength": 512, "pattern": "^/" },
+            "inputModalitiesPointer": { "type": "string", "maxLength": 512, "pattern": "^/" },
             "defaultReasoningEffortPointer": { "type": "string", "maxLength": 512, "pattern": "^/" },
             "completeWhenEmpty": { "type": "boolean" }
           },

@@ -90,10 +90,15 @@ class ProviderCatalogTests(unittest.TestCase):
         recipes["models"]["response"] = {"modelMetadata": {
             "contextWindowPointer": "/limits/context",
             "reasoningEffortsPointer": "/efforts",
+            "inputModalitiesPointer": "/input/modalities",
             "defaultReasoningEffortPointer": "/default",
         }}
         validate_catalog(candidate, self.schema)
         recipes["models"]["response"]["modelMetadata"]["reasoningEffortsPointer"] = "/invalid~2"
+        with self.assertRaisesRegex(CatalogError, "Invalid RFC 6901 escape"):
+            validate_catalog(candidate, self.schema)
+        recipes["models"]["response"]["modelMetadata"]["reasoningEffortsPointer"] = "/efforts"
+        recipes["models"]["response"]["modelMetadata"]["inputModalitiesPointer"] = "/invalid~2"
         with self.assertRaisesRegex(CatalogError, "Invalid RFC 6901 escape"):
             validate_catalog(candidate, self.schema)
 
